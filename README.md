@@ -1,27 +1,29 @@
-# ao486
+<div align="center">
 
-Aleksander Osman's [ao486](https://github.com/alfikpl/ao486), an x86 core that implements every feature of a 486 SX, taken as a black box.
+<h1>ao486</h1>
 
-![maturity](https://img.shields.io/badge/maturity-planned-lightgrey) ![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0%20OR%20MulanPSL--2.0-blue) ![upstream](https://img.shields.io/badge/upstream-BSD-lightgrey)
+<a href="https://github.com/Tape-Out/xrspec"><img alt="spec" src="https://img.shields.io/badge/spec-v0.3-2E3440?style=flat-square"></a>
+<img alt="lang" src="https://img.shields.io/badge/lang-verilog-4C6A92?style=flat-square">
+<a href="LICENSE-MIT"><img alt="MIT" src="https://img.shields.io/badge/MIT-5E81AC?style=flat-square"></a>
+<a href="LICENSE-APACHE"><img alt="Apache-2.0" src="https://img.shields.io/badge/Apache--2.0-6D8CB5?style=flat-square"></a>
+<a href="LICENSE-MULAN"><img alt="MulanPSL-2.0" src="https://img.shields.io/badge/MulanPSL--2.0-8FC6D6?style=flat-square"></a>
 
-Part of the [Tape-Out](https://github.com/Tape-Out) IP library, wired up by [`xirang`](https://github.com/Tape-Out/xirang). One submodule, not modified: `third_party/ao486`. Only the core under `rtl/ao486` and its memories in `rtl/common` are used; upstream's PC SoC and its Bochs-derived model stay out.
+<sub>Aleksander Osman's ao486, an x86 core with every feature of a 486 SX, taken as a black box.</sub>
 
-## What this repository adds
+</div>
 
-The top is `ao486`, with an Avalon-MM memory manager, an Avalon-MM I/O manager and the interrupt handshake. The macros in `defines.v` are included by some files and used directly by others, so the sources form one compilation unit; the fragments under `autogen/` are included, not compiled on their own. Upstream uses more than sixty signals before declaring them, and the manifest allows `slang:UsedBeforeDeclared`.
+<hr>
 
-`pipeline.v` references a signal that exists nowhere, inside `translate_off`. The synthesis path strips such regions, and the receipt skips them too.
+<h3>Usage</h3>
 
 ```console
+$ ran lint ao486
 $ ran test ao486
+$ ran export ao486 -f rdl
 ```
 
-## Limits
+<hr>
 
-One 486 SX core with no top-level parameters. Upstream's tests compare it instruction by instruction against Bochs and need that simulation setup, so the gate here elaborates the design and checks the declaration.
+<h3>License</h3>
 
-## License
-
-This repository: 任选其一 [MIT](LICENSE-MIT) · [Apache 2.0](LICENSE-APACHE) · [木兰宽松许可证 第2版](LICENSE-MULAN).
-
-`third_party/ao486` keeps its own terms: BSD for `rtl`, LGPL for the Bochs-derived `bochs486` and `bochsDevs`, which this repository does not use. See its `LICENSE`.
+Licensed under [MIT](LICENSE-MIT), [Apache-2.0](LICENSE-APACHE), or [MulanPSL-2.0](LICENSE-MULAN).
