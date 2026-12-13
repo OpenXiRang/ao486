@@ -71,3 +71,15 @@ targets:
 diagnostics:
   allow:
   - slang:UsedBeforeDeclared
+sched:
+  sigma:
+    ctrl:
+      req_to_rdy: false
+      req_to_rsp: false
+      rdy_to_req: false
+      rsp_to_req: false
+    bus:
+      req_to_rdy: false
+      req_to_rsp: false
+      rdy_to_req: false
+      rsp_to_req: false
