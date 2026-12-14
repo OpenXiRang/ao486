@@ -5,3 +5,5 @@ jobs:
     uses: OpenXiRang/.github/.github/workflows/pkg-ci.yml@main
     permissions:
       contents: write
+    with:
+      apt: verilator
